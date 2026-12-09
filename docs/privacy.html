@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Intentionality</title>
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --card: #FFFFFF;
+      --ink: #1C1917;
+      --muted: #57534E;
+      --border: #E7E5E4;
+      --accent: #C2593B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 16px 64px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 40px 36px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+    h2 {
+      font-size: 18px;
+      margin: 28px 0 10px;
+      color: var(--ink);
+    }
+    p, li {
+      font-size: 15px;
+      color: #292524;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .box {
+      background: #F5F5F4;
+      border-left: 3px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 6px;
+      margin: 18px 0;
+      font-size: 14.5px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy</h1>
+    <div class="meta">
+      App: <strong>Intentionality</strong> (<code>com.nibodhdaware.intentionality</code>)<br />
+      Developer: Nibodh Daware · Last updated: December 9, 2026
+    </div>
+
+    <div class="box">
+      <strong>Summary:</strong> Intentionality is designed to work privately on your device. Your monitored app selections, schedules, and intention logs are stored locally on your phone and are never sold or shared with advertisers.
+    </div>
+
+    <h2>1. Information We Collect and How It Is Used</h2>
+    <p>Intentionality does not require you to create an account and does not collect your name, email address, contacts, photos, or location.</p>
+    <ul>
+      <li><strong>Local App Preferences &amp; Intention Logs:</strong> The list of apps you choose to monitor, your custom prompts/schedules, and your intention entries are stored locally on your device using Android's Room database and DataStore preferences. This data remains on your device to power monitoring and your personal Focus Pulse insights.</li>
+      <li><strong>In-App Purchases &amp; Subscriptions:</strong> If you choose to upgrade to Intentionality Pro, billing is processed by <strong>Google Play</strong> and entitlement verification is managed through <strong>RevenueCat</strong>. RevenueCat receives an anonymous app user ID and Google Play purchase receipt tokens solely to verify and restore your Pro access across reinstalls. We do not receive or store your payment card details.</li>
+    </ul>
+
+    <h2>2. Android Permissions Disclosure</h2>
+    <p>To deliver mindful app-open prompts, Intentionality requests the following Android permissions, which are used strictly for on-device functionality:</p>
+    <ul>
+      <li><strong>Usage Access (<code>PACKAGE_USAGE_STATS</code>):</strong> Used strictly on-device to detect when a user-selected monitored app is opened so the intention prompt can be shown. Usage statistics are never transmitted off your device.</li>
+      <li><strong>Installed Apps Visibility (<code>QUERY_ALL_PACKAGES</code>):</strong> Used strictly on-device to display your installed launcher apps so you can choose which apps to monitor. Your installed app list is never uploaded, shared, or used for profiling or advertising.</li>
+      <li><strong>Display Over Other Apps (<code>SYSTEM_ALERT_WINDOW</code>):</strong> Used to display the mindful intention prompt overlay when you open a monitored app.</li>
+      <li><strong>Foreground Service &amp; Notifications (<code>FOREGROUND_SERVICE_SPECIAL_USE</code>, <code>POST_NOTIFICATIONS</code>):</strong> Used to run the persistent monitoring service reliably in the background and show an ongoing status notification with Pause/Stop controls.</li>
+    </ul>
+
+    <h2>3. Third-Party Services</h2>
+    <p>Intentionality does not contain third-party advertising SDKs or behavioral analytics trackers. The only third-party services used are:</p>
+    <ul>
+      <li><strong>Google Play Billing</strong> (for processing optional subscriptions and one-time Pro purchases): <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
+      <li><strong>RevenueCat</strong> (for subscription and entitlement status management): <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat Privacy Policy</a></li>
+    </ul>
+
+    <h2>4. Data Retention and Deletion</h2>
+    <p>All app monitoring configurations and intention logs live locally on your device. You can delete all local data at any time by clearing the app's storage in Android Settings or uninstalling Intentionality. To manage or cancel subscriptions, visit your Google Play Store Subscriptions settings.</p>
+
+    <h2>5. Children's Privacy</h2>
+    <p>Intentionality is not directed to children under the age of 13, and we do not knowingly collect personal information from children.</p>
+
+    <h2>6. Changes to This Policy</h2>
+    <p>We may update this Privacy Policy from time to time. Any updates will be posted on this page with an updated "Last updated" date.</p>
+
+    <h2>7. Contact Us</h2>
+    <p>If you have any questions about this Privacy Policy or your data, please contact the developer at <a href="mailto:nibod1248@gmail.com">nibod1248@gmail.com</a>.</p>
+  </main>
+</body>
+</html>

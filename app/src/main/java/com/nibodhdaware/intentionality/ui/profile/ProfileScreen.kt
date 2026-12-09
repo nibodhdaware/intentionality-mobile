@@ -322,6 +322,25 @@ fun ProfileScreen(
                         subtitle = "App version and information",
                         onClick = { showAboutDialog = true }
                     )
+
+                    HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
+
+                    SettingsItem(
+                        icon = Icons.Default.Lock,
+                        title = "Privacy Policy",
+                        subtitle = "How your data is handled",
+                        onClick = {
+                            try {
+                                val intent = Intent(
+                                    Intent.ACTION_VIEW,
+                                    Uri.parse("https://nibodhdaware.github.io/intentionality-mobile/privacy.html")
+                                )
+                                context.startActivity(intent)
+                            } catch (_: Exception) {
+                                Toast.makeText(context, "Unable to open browser", Toast.LENGTH_SHORT).show()
+                            }
+                        }
+                    )
                 }
             }
 
