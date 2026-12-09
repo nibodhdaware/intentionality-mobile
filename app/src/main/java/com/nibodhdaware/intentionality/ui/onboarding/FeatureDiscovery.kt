@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -77,7 +78,7 @@ fun FeatureDiscoveryOverlay(
         label = "pulseScale"
     )
     
-    Box(
+    BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
             .clickable(
@@ -85,6 +86,11 @@ fun FeatureDiscoveryOverlay(
                 interactionSource = remember { MutableInteractionSource() }
             ) { /* Consume clicks */ }
     ) {
+        val density = LocalDensity.current
+        val screenHeightPx = with(density) { maxHeight.toPx() }
+        val placeBelowTarget = highlightBounds.bottom < screenHeightPx * 0.62f
+        val topPaddingDp = with(density) { (highlightBounds.bottom + 28.dp.toPx()).toDp() }
+
         // Semi-transparent overlay with cutout using clipPath
         Canvas(modifier = Modifier.fillMaxSize()) {
             // Calculate spotlight area with padding
@@ -126,12 +132,22 @@ fun FeatureDiscoveryOverlay(
             )
         }
         
-        // Tooltip card - centered on screen
-        Card(
-            modifier = Modifier
+        // Tooltip card - positioned dynamically so it never overlaps the highlighted target
+        val cardModifier = if (placeBelowTarget) {
+            Modifier
+                .align(Alignment.TopCenter)
+                .padding(top = topPaddingDp, start = 24.dp, end = 24.dp)
+                .fillMaxWidth()
+        } else {
+            Modifier
                 .align(Alignment.Center)
                 .padding(horizontal = 24.dp)
-                .fillMaxWidth(),
+                .fillMaxWidth()
+        }
+        val isLastStep = currentHighlight == FeatureHighlight.START_MONITORING
+
+        Card(
+            modifier = cardModifier,
             shape = RoundedCornerShape(16.dp),
             colors = CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.surface
@@ -171,13 +187,15 @@ fun FeatureDiscoveryOverlay(
                         onClick = onNext,
                         shape = RoundedCornerShape(12.dp)
                     ) {
-                        Text("Next")
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp)
-                        )
+                        Text(if (isLastStep) "Got it" else "Next")
+                        if (!isLastStep) {
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
                     }
                 }
             }
