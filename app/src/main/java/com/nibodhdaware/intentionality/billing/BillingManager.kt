@@ -34,8 +34,8 @@ object BillingManager {
     
     private const val TAG = "BillingManager"
     
-    // RevenueCat API key
-    private const val REVENUECAT_API_KEY = "test_fIltteLnVhfNlcGDDTFVwCwVBBV"
+    // RevenueCat Google Play public SDK key
+    private const val REVENUECAT_API_KEY = "goog_pjGvYEpuUegQXOFlFcImzwWvshz"
     
     // Entitlement ID - matches RevenueCat dashboard
     const val ENTITLEMENT_PRO = "Intentionality Pro"
@@ -81,8 +81,9 @@ object BillingManager {
         if (isInitialized) return
         
         try {
-            // Set log level (use WARN or ERROR for production)
-            Purchases.logLevel = LogLevel.DEBUG
+            // Set log level (DEBUG for debug builds, WARN for release)
+            val isDebuggable = (application.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
+            Purchases.logLevel = if (isDebuggable) LogLevel.DEBUG else LogLevel.WARN
             
             // Configure RevenueCat
             Purchases.configure(

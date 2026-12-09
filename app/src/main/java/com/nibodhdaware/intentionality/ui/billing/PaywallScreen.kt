@@ -125,44 +125,77 @@ fun PaywallScreen(
             Spacer(modifier = Modifier.height(32.dp))
             
             // Plan options
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                // Yearly - Best Value
-                yearlyPackage?.let { pkg ->
-                    PlanOption(
-                        title = "Yearly",
-                        price = pkg.product.price.formatted,
-                        subtitle = "Save 33%",
-                        isSelected = selectedPackage == pkg,
-                        isBestValue = true,
-                        onClick = { selectedPackage = pkg }
-                    )
+            if (packages.isEmpty() && !isLoading) {
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+                ) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text(
+                            text = "Unable to load subscription plans",
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.Medium,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Text(
+                            text = "Check your connection or try again in a moment.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center
+                        )
+                        OutlinedButton(
+                            onClick = { BillingManager.fetchOfferings() },
+                            shape = RoundedCornerShape(20.dp)
+                        ) {
+                            Text("Retry")
+                        }
+                    }
                 }
-                
-                // Monthly
-                monthlyPackage?.let { pkg ->
-                    PlanOption(
-                        title = "Monthly",
-                        price = pkg.product.price.formatted,
-                        subtitle = "Billed monthly",
-                        isSelected = selectedPackage == pkg,
-                        isBestValue = false,
-                        onClick = { selectedPackage = pkg }
-                    )
-                }
-                
-                // Lifetime
-                lifetimePackage?.let { pkg ->
-                    PlanOption(
-                        title = "Lifetime",
-                        price = pkg.product.price.formatted,
-                        subtitle = "One-time purchase",
-                        isSelected = selectedPackage == pkg,
-                        isBestValue = false,
-                        onClick = { selectedPackage = pkg }
-                    )
+            } else {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    // Yearly - Best Value
+                    yearlyPackage?.let { pkg ->
+                        PlanOption(
+                            title = "Yearly",
+                            price = pkg.product.price.formatted,
+                            subtitle = "Save 33%",
+                            isSelected = selectedPackage == pkg,
+                            isBestValue = true,
+                            onClick = { selectedPackage = pkg }
+                        )
+                    }
+                    
+                    // Monthly
+                    monthlyPackage?.let { pkg ->
+                        PlanOption(
+                            title = "Monthly",
+                            price = pkg.product.price.formatted,
+                            subtitle = "Billed monthly",
+                            isSelected = selectedPackage == pkg,
+                            isBestValue = false,
+                            onClick = { selectedPackage = pkg }
+                        )
+                    }
+                    
+                    // Lifetime
+                    lifetimePackage?.let { pkg ->
+                        PlanOption(
+                            title = "Lifetime",
+                            price = pkg.product.price.formatted,
+                            subtitle = "One-time purchase",
+                            isSelected = selectedPackage == pkg,
+                            isBestValue = false,
+                            onClick = { selectedPackage = pkg }
+                        )
+                    }
                 }
             }
             

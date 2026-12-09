@@ -18,5 +18,6 @@ local.properties
 keystore.properties
 *.jks
 *.keystore
+*.pem
 app/release/
 .kotlin/

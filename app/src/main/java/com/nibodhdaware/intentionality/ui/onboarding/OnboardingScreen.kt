@@ -481,31 +481,44 @@ private fun OnboardingPageContent(
             
             OutlinedButton(
                 onClick = {
-                    when (page.permissionType) {
-                        PermissionType.USAGE_ACCESS -> {
-                            context.startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
+                    try {
+                        when (page.permissionType) {
+                            PermissionType.USAGE_ACCESS -> {
+                                context.startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
+                            }
+                            PermissionType.OVERLAY -> {
+                                context.startActivity(
+                                    Intent(
+                                        Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                                        Uri.parse("package:${context.packageName}")
+                                    )
+                                )
+                            }
+                            PermissionType.NOTIFICATIONS -> {
+                                context.startActivity(
+                                    Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
+                                        putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+                                    }
+                                )
+                            }
+                            PermissionType.BATTERY_OPTIMIZATION -> {
+                                // Open battery optimization settings for this app
+                                val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS).apply {
+                                    data = Uri.parse("package:${context.packageName}")
+                                }
+                                context.startActivity(intent)
+                            }
                         }
-                        PermissionType.OVERLAY -> {
+                    } catch (_: Exception) {
+                        try {
                             context.startActivity(
                                 Intent(
-                                    Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                                    Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                                     Uri.parse("package:${context.packageName}")
                                 )
                             )
-                        }
-                        PermissionType.NOTIFICATIONS -> {
-                            context.startActivity(
-                                Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
-                                    putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
-                                }
-                            )
-                        }
-                        PermissionType.BATTERY_OPTIMIZATION -> {
-                            // Open battery optimization settings for this app
-                            val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS).apply {
-                                data = Uri.parse("package:${context.packageName}")
-                            }
-                            context.startActivity(intent)
+                        } catch (_: Exception) {
+                            // Ignore if device has no settings handler
                         }
                     }
                 },

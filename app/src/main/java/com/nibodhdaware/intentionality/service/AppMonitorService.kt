@@ -90,8 +90,14 @@ class AppMonitorService : Service() {
             repository = MonitoredAppRepository(monitoredAppDao)
             
             createNotificationChannel()
-            startForeground()
-            Log.d(TAG, "Service started in foreground successfully")
+            try {
+                startForeground()
+                Log.d(TAG, "Service started in foreground successfully")
+            } catch (e: Exception) {
+                Log.e(TAG, "Cannot start foreground service", e)
+                stopSelf()
+                return
+            }
 
             // Collect monitored apps flow to keep cache and notification updated
             scope.launch {
@@ -161,10 +167,9 @@ class AppMonitorService : Service() {
     private fun createNotificationChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val notificationManager = getSystemService(NotificationManager::class.java)
-            
-            // Always recreate channel to ensure correct settings
-            // Delete existing channel if it exists (in case settings changed)
-            notificationManager.deleteNotificationChannel(CHANNEL_ID)
+            if (notificationManager.getNotificationChannel(CHANNEL_ID) != null) {
+                return
+            }
             
             val channel = NotificationChannel(
                 CHANNEL_ID,

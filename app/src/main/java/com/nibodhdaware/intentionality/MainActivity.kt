@@ -63,7 +63,7 @@ fun AppNavigator() {
     var showFeatureDiscovery by remember { mutableStateOf(false) }
 
     LaunchedEffect(hasCompletedOnboarding) {
-        if (hasCompletedOnboarding != null) {
+        if (hasCompletedOnboarding != null && currentScreen == null) {
             currentScreen = if (hasCompletedOnboarding == true) {
                 AppScreen.MAIN
             } else {
@@ -126,6 +126,9 @@ fun AppNavigator() {
             PaywallScreen(
                 onNavigateBack = {
                     // Navigate to MainScreen after paywall is dismissed
+                    currentScreen = AppScreen.MAIN
+                },
+                onPurchaseSuccess = {
                     currentScreen = AppScreen.MAIN
                 }
             )
